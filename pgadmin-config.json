@@ -1,0 +1,69 @@
+{
+  "servers": {
+    "Backend Rails": {
+      "host": "localhost",
+      "port": 5432,
+      "database": "postgres",
+      "username": "postgres",
+      "password": "admin123",
+      "description": "Configuração para o projeto Backend Rails",
+      "connection_details": {
+        "host": "localhost",
+        "port": "5432",
+        "database": "postgres",
+        "username": "postgres",
+        "password": "admin123"
+      },
+      "databases_to_manage": [
+        "backend_development",
+        "backend_test",
+        "backend_production"
+      ]
+    }
+  },
+  "instructions": {
+    "pgadmin_setup": [
+      "1. Abra o PgAdmin 4",
+      "2. Clique direito em 'Servers' no painel esquerdo",
+      "3. Selecione 'Create' > 'Server'",
+      "4. Na aba 'General':",
+      "   - Name: Backend Rails",
+      "5. Na aba 'Connection':",
+      "   - Host: localhost",
+      "   - Port: 5432",
+      "   - Database: postgres",
+      "   - Username: postgres",
+      "   - Password: admin123",
+      "6. Clique em 'Save'",
+      "7. Expanda 'Backend Rails' > 'Databases'",
+      "8. Você deve ver os bancos: backend_development, backend_test"
+    ],
+    "verification": [
+      "1. Clique em 'backend_development'",
+      "2. Expanda 'Schemas' > 'public' > 'Tables'",
+      "3. Deve mostrar a tabela 'users'",
+      "4. Clique direito em 'users' > 'View/Edit Data' > 'All Rows'",
+      "5. Deve mostrar os usuários criados pelo seed"
+    ]
+  },
+  "troubleshooting": {
+    "connection_issues": [
+      "Verificar se PostgreSQL está rodando: Get-Service *postgresql*",
+      "Verificar porta 5432: netstat -an | findstr 5432",
+      "Verificar credenciais no config/database.yml",
+      "Reiniciar serviço PostgreSQL se necessário"
+    ],
+    "common_errors": {
+      "connection_refused": "PostgreSQL não está rodando",
+      "authentication_failed": "Credenciais incorretas",
+      "database_does_not_exist": "Executar: rails db:create"
+    }
+  }
+}
+
+
+
+
+
+
+

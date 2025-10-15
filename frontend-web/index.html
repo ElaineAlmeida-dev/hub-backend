@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backend Rails - Frontend</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 50%;
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: white;
+            font-weight: bold;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+            margin-bottom: 15px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .status {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .status.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        .loading {
+            display: none;
+            margin: 10px 0;
+        }
+
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .quick-access {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e1e5e9;
+        }
+
+        .quick-access h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .quick-links {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .quick-link {
+            padding: 10px;
+            background: #f8f9fa;
+            border: 1px solid #e1e5e9;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #333;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+
+        .quick-link:hover {
+            background: #e9ecef;
+        }
+
+        .user-info {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            text-align: left;
+        }
+
+        .user-info h4 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .user-info p {
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">🚀</div>
+        <h1>Backend Rails</h1>
+        <p class="subtitle">Sistema de Autenticação</p>
+
+        <!-- Formulário de Login -->
+        <div id="loginForm">
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="admin@example.com" value="admin@example.com">
+            </div>
+            <div class="form-group">
+                <label for="password">Senha</label>
+                <input type="password" id="password" placeholder="admin123456" value="admin123456">
+            </div>
+            <button class="btn" onclick="login()">Entrar</button>
+            <button class="btn btn-secondary" onclick="showRegister()">Criar Conta</button>
+        </div>
+
+        <!-- Formulário de Registro -->
+        <div id="registerForm" class="hidden">
+            <div class="form-group">
+                <label for="regName">Nome</label>
+                <input type="text" id="regName" placeholder="Seu nome completo">
+            </div>
+            <div class="form-group">
+                <label for="regEmail">Email</label>
+                <input type="email" id="regEmail" placeholder="seu@email.com">
+            </div>
+            <div class="form-group">
+                <label for="regPassword">Senha</label>
+                <input type="password" id="regPassword" placeholder="Mínimo 8 caracteres">
+            </div>
+            <div class="form-group">
+                <label for="regPasswordConfirm">Confirmar Senha</label>
+                <input type="password" id="regPasswordConfirm" placeholder="Confirme sua senha">
+            </div>
+            <button class="btn" onclick="register()">Criar Conta</button>
+            <button class="btn btn-secondary" onclick="showLogin()">Voltar ao Login</button>
+        </div>
+
+        <!-- Dashboard -->
+        <div id="dashboard" class="hidden">
+            <h2>Bem-vindo!</h2>
+            <div id="userInfo" class="user-info"></div>
+            <button class="btn btn-secondary" onclick="logout()">Sair</button>
+        </div>
+
+        <!-- Loading -->
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Carregando...</p>
+        </div>
+
+        <!-- Status -->
+        <div id="status"></div>
+
+        <!-- Quick Access -->
+        <div class="quick-access">
+            <h3>Links Rápidos</h3>
+            <div class="quick-links">
+                <a href="http://localhost:3001/api/v1/health" target="_blank" class="quick-link">Health Check</a>
+                <a href="http://localhost:3001/api/v1/users" target="_blank" class="quick-link">API Usuários</a>
+                <a href="#" onclick="testConnection()" class="quick-link">Testar Conexão</a>
+                <a href="#" onclick="showTestUsers()" class="quick-link">Contas de Teste</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:3001/api/v1';
+        let authToken = null;
+        let currentUser = null;
+
+        // Funções de navegação
+        function showLogin() {
+            document.getElementById('loginForm').classList.remove('hidden');
+            document.getElementById('registerForm').classList.add('hidden');
+            document.getElementById('dashboard').classList.add('hidden');
+        }
+
+        function showRegister() {
+            document.getElementById('loginForm').classList.add('hidden');
+            document.getElementById('registerForm').classList.remove('hidden');
+            document.getElementById('dashboard').classList.add('hidden');
+        }
+
+        function showDashboard() {
+            document.getElementById('loginForm').classList.add('hidden');
+            document.getElementById('registerForm').classList.add('hidden');
+            document.getElementById('dashboard').classList.remove('hidden');
+            updateUserInfo();
+        }
+
+        // Funções de API
+        async function makeRequest(endpoint, options = {}) {
+            const url = `${API_BASE_URL}${endpoint}`;
+            const config = {
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    ...(authToken && { Authorization: `Bearer ${authToken}` }),
+                    ...options.headers,
+                },
+                mode: 'cors',
+                credentials: 'omit',
+                ...options,
+            };
+
+            try {
+                const response = await fetch(url, config);
+                const data = await response.json();
+                
+                if (!response.ok) {
+                    throw new Error(data.message || data.error || `HTTP error! status: ${response.status}`);
+                }
+                
+                return data;
+            } catch (error) {
+                throw error;
+            }
+        }
+
+        // Login
+        async function login() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            if (!email || !password) {
+                showStatus('Por favor, preencha todos os campos', 'error');
+                return;
+            }
+
+            showLoading(true);
+            
+            try {
+                const response = await makeRequest('/auth/login', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        auth: { email, password }
+                    }),
+                });
+
+                authToken = response.data?.token;
+                currentUser = response.data?.user;
+                localStorage.setItem('auth_token', authToken);
+                
+                showStatus('Login realizado com sucesso!', 'success');
+                setTimeout(() => {
+                    showDashboard();
+                }, 1000);
+                
+            } catch (error) {
+                showStatus(`Erro no login: ${error.message}`, 'error');
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        // Registro
+        async function register() {
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const password = document.getElementById('regPassword').value;
+            const passwordConfirm = document.getElementById('regPasswordConfirm').value;
+            
+            if (!name || !email || !password || !passwordConfirm) {
+                showStatus('Por favor, preencha todos os campos', 'error');
+                return;
+            }
+
+            if (password !== passwordConfirm) {
+                showStatus('As senhas não coincidem', 'error');
+                return;
+            }
+
+            if (password.length < 8) {
+                showStatus('A senha deve ter pelo menos 8 caracteres', 'error');
+                return;
+            }
+
+            showLoading(true);
+            
+            try {
+                const response = await makeRequest('/auth/register', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        user: { name, email, password, password_confirmation: passwordConfirm }
+                    }),
+                });
+
+                authToken = response.data?.token;
+                currentUser = response.data?.user;
+                localStorage.setItem('auth_token', authToken);
+                
+                showStatus('Conta criada com sucesso!', 'success');
+                setTimeout(() => {
+                    showDashboard();
+                }, 1000);
+                
+            } catch (error) {
+                showStatus(`Erro no registro: ${error.message}`, 'error');
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        // Logout
+        async function logout() {
+            try {
+                if (authToken) {
+                    await makeRequest('/auth/logout', { method: 'POST' });
+                }
+            } catch (error) {
+                console.log('Erro no logout:', error);
+            } finally {
+                authToken = null;
+                currentUser = null;
+                localStorage.removeItem('auth_token');
+                showLogin();
+                showStatus('Logout realizado com sucesso!', 'info');
+            }
+        }
+
+        // Testar conexão
+        async function testConnection() {
+            showLoading(true);
+            
+            try {
+                const response = await makeRequest('/health');
+                showStatus(`✅ Backend funcionando! Status: ${response.status}`, 'success');
+            } catch (error) {
+                showStatus(`❌ Erro na conexão: ${error.message}`, 'error');
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        // Mostrar contas de teste
+        function showTestUsers() {
+            const testUsers = `
+                Contas de Teste:
+                • Admin: admin@example.com / admin123456
+                • User: user@example.com / user123456
+                • Moderator: moderator@example.com / moderator123456
+            `;
+            showStatus(testUsers, 'info');
+        }
+
+        // Funções auxiliares
+        function showStatus(message, type) {
+            const statusDiv = document.getElementById('status');
+            statusDiv.className = `status ${type}`;
+            statusDiv.textContent = message;
+            statusDiv.style.display = 'block';
+            
+            setTimeout(() => {
+                statusDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        function showLoading(show) {
+            document.getElementById('loading').style.display = show ? 'block' : 'none';
+        }
+
+        function updateUserInfo() {
+            if (currentUser) {
+                document.getElementById('userInfo').innerHTML = `
+                    <h4>👤 ${currentUser.name}</h4>
+                    <p><strong>Email:</strong> ${currentUser.email}</p>
+                    <p><strong>Role:</strong> ${currentUser.role}</p>
+                    <p><strong>Ativo:</strong> ${currentUser.active ? 'Sim' : 'Não'}</p>
+                    <p><strong>Último login:</strong> ${new Date(currentUser.last_login_at).toLocaleString()}</p>
+                `;
+            }
+        }
+
+        // Inicialização
+        window.onload = function() {
+            // Verificar se há token salvo
+            const savedToken = localStorage.getItem('auth_token');
+            if (savedToken) {
+                authToken = savedToken;
+                // Tentar obter dados do usuário
+                makeRequest('/auth/me')
+                    .then(response => {
+                        currentUser = response.data;
+                        showDashboard();
+                    })
+                    .catch(() => {
+                        localStorage.removeItem('auth_token');
+                        authToken = null;
+                        showLogin();
+                    });
+            } else {
+                showLogin();
+            }
+            
+            // Testar conexão automaticamente
+            setTimeout(testConnection, 1000);
+        };
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
