@@ -27,3 +27,4 @@ puts "\n✅ Verificação concluída!"
 
 
 
+
