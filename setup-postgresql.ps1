@@ -107,7 +107,7 @@ Write-Host "   CONFIGURAÇÃO CONCLUÍDA COM SUCESSO!" -ForegroundColor Cyan
 Write-Host "========================================" -ForegroundColor Cyan
 Write-Host ""
 Write-Host "🚀 Para iniciar o servidor Rails:" -ForegroundColor Green
-Write-Host "   rails server -p 3001" -ForegroundColor White
+Write-Host "   rails server -p 3000" -ForegroundColor White
 Write-Host ""
 Write-Host "🗄️ Para acessar o PgAdmin 4:" -ForegroundColor Green
 Write-Host "   - Procure por 'pgAdmin 4' no menu Iniciar" -ForegroundColor White
@@ -125,7 +125,7 @@ Write-Host "   - backend_development" -ForegroundColor White
 Write-Host "   - backend_test" -ForegroundColor White
 Write-Host ""
 Write-Host "🧪 Para testar a API:" -ForegroundColor Green
-Write-Host "   curl http://localhost:3001/api/v1/health" -ForegroundColor White
+Write-Host "   curl http://localhost:3000/api/v1/health" -ForegroundColor White
 Write-Host ""
 Write-Host "Pressione qualquer tecla para continuar..." -ForegroundColor Yellow
 $null = $Host.UI.RawUI.ReadKey("NoEcho,IncludeKeyDown")

@@ -28,3 +28,4 @@ puts "\n✅ Verificação concluída!"
 
 
 
+

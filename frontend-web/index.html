@@ -280,16 +280,17 @@
         <div class="quick-access">
             <h3>Links Rápidos</h3>
             <div class="quick-links">
-                <a href="http://localhost:3001/api/v1/health" target="_blank" class="quick-link">Health Check</a>
-                <a href="http://localhost:3001/api/v1/users" target="_blank" class="quick-link">API Usuários</a>
+                <a href="http://localhost:3000/api/v1/health" target="_blank" class="quick-link">Health Check</a>
+                <a href="http://localhost:3000/api/v1/users/list_public" target="_blank" class="quick-link">API Pública</a>
                 <a href="#" onclick="testConnection()" class="quick-link">Testar Conexão</a>
+                <a href="#" onclick="testUsersAPI()" class="quick-link">API Usuários</a>
                 <a href="#" onclick="showTestUsers()" class="quick-link">Contas de Teste</a>
             </div>
         </div>
     </div>
 
     <script>
-        const API_BASE_URL = 'http://localhost:3001/api/v1';
+        const API_BASE_URL = 'http://localhost:3000/api/v1';
         let authToken = null;
         let currentUser = null;
 
@@ -328,9 +329,24 @@
                 ...options,
             };
 
+            // Debug: log da requisição
+            console.log('🔍 API Request:', {
+                url: url,
+                method: config.method || 'GET',
+                headers: config.headers,
+                hasToken: !!authToken,
+                tokenPreview: authToken ? authToken.substring(0, 20) + '...' : 'none'
+            });
+
             try {
                 const response = await fetch(url, config);
                 const data = await response.json();
+                
+                console.log('📡 API Response:', {
+                    status: response.status,
+                    ok: response.ok,
+                    data: data
+                });
                 
                 if (!response.ok) {
                     throw new Error(data.message || data.error || `HTTP error! status: ${response.status}`);
@@ -338,6 +354,7 @@
                 
                 return data;
             } catch (error) {
+                console.error('❌ API Error:', error);
                 throw error;
             }
         }
@@ -450,8 +467,38 @@
             try {
                 const response = await makeRequest('/health');
                 showStatus(`✅ Backend funcionando! Status: ${response.status}`, 'success');
+                
+                // Se tiver token, testar API protegida também
+                if (authToken) {
+                    try {
+                        const usersResponse = await makeRequest('/users');
+                        showStatus(`✅ API protegida funcionando! ${usersResponse.data.length} usuários encontrados`, 'success');
+                    } catch (error) {
+                        showStatus(`⚠️ API protegida com erro: ${error.message}`, 'error');
+                    }
+                }
             } catch (error) {
                 showStatus(`❌ Erro na conexão: ${error.message}`, 'error');
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        // Testar API de usuários
+        async function testUsersAPI() {
+            if (!authToken) {
+                showStatus('❌ Faça login primeiro para testar a API de usuários', 'error');
+                return;
+            }
+            
+            showLoading(true);
+            
+            try {
+                const response = await makeRequest('/users');
+                showStatus(`✅ API de usuários funcionando! ${response.data.length} usuários encontrados`, 'success');
+                console.log('📊 Dados dos usuários:', response);
+            } catch (error) {
+                showStatus(`❌ Erro na API de usuários: ${error.message}`, 'error');
             } finally {
                 showLoading(false);
             }
@@ -463,7 +510,6 @@
                 Contas de Teste:
                 • Admin: admin@example.com / admin123456
                 • User: user@example.com / user123456
-                • Moderator: moderator@example.com / moderator123456
             `;
             showStatus(testUsers, 'info');
         }

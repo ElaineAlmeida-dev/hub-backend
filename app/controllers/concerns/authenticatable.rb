@@ -38,7 +38,7 @@ module Authenticatable
     payload = {
       user_id: user.id,
       email: user.email,
-      exp: 24.hours.from_now.to_i,
+      exp: 72.hours.from_now.to_i,
       iat: Time.current.to_i
     }
     JWT.encode(payload, jwt_secret, 'HS256')
